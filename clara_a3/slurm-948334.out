@@ -1,0 +1,17 @@
+ln: failed to create symbolic link '/soge-home/users/jesu4127/RFS': File exists
+no change     /soge-home/users/jesu4127/miniconda3/condabin/conda
+no change     /soge-home/users/jesu4127/miniconda3/bin/conda
+no change     /soge-home/users/jesu4127/miniconda3/bin/conda-env
+no change     /soge-home/users/jesu4127/miniconda3/bin/activate
+no change     /soge-home/users/jesu4127/miniconda3/bin/deactivate
+no change     /soge-home/users/jesu4127/miniconda3/etc/profile.d/conda.sh
+no change     /soge-home/users/jesu4127/miniconda3/etc/fish/conf.d/conda.fish
+no change     /soge-home/users/jesu4127/miniconda3/shell/condabin/Conda.psm1
+no change     /soge-home/users/jesu4127/miniconda3/shell/condabin/conda-hook.ps1
+no change     /soge-home/users/jesu4127/miniconda3/lib/python3.12/site-packages/xontrib/conda.xsh
+no change     /soge-home/users/jesu4127/miniconda3/etc/profile.d/conda.csh
+no change     /soge-home/users/jesu4127/.bashrc
+No action taken.
+
+CondaError: Run 'conda init' before 'conda activate'
+

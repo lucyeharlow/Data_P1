@@ -1,0 +1,15 @@
+Job started at Wed 12 Aug 11:49:09 UTC 2026
+Output directory:out_dir
+[2026-08-12 11:49:09] === CLARA-A3 Cloud Fraction Download (one month at a time) ===
+[2026-08-12 11:49:09] Dataset : satellite-cloud-properties
+[2026-08-12 11:49:09] Output  : /soge-home/users/jesu4127/Data_P1/clara_a3/data/
+[2026-08-12 11:49:09] Years   : 1979-2020 (42)
+[2026-08-12 11:49:09] Months  : [10]
+[2026-08-12 11:49:10] Downloading month 10 ...
+[2026-08-12 11:49:54] ERROR month 10: not a valid NetCDF after download
+[2026-08-12 11:49:54] Temporary file: /soge-home/users/jesu4127/Data_P1/clara_a3/data/clara_a3_cloud_fraction_m10.nc.part
+[2026-08-12 11:49:54] File size: 231.2 MB
+[2026-08-12 11:49:54] Summary
+[2026-08-12 11:49:54] All months downloaded successfully.
+[2026-08-12 11:49:54] Files in: /soge-home/users/jesu4127/Data_P1/clara_a3/data/
+Job finished at Wed 12 Aug 11:49:54 UTC 2026

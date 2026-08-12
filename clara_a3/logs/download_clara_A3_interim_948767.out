@@ -1,0 +1,9 @@
+Job started at Wed 12 Aug 13:34:23 UTC 2026
+Output directory:out_dir
+[2026-08-12 13:34:23] CLARA-A3 Cloud Fraction Download (interim climate record)
+[2026-08-12 13:34:23] Dataset : satellite-cloud-properties
+[2026-08-12 13:34:23] Output  : /soge-home/users/jesu4127/Data_P1/clara_a3/data/
+[2026-08-12 13:34:23] Years   : 1979-2020 (42)
+[2026-08-12 13:34:23] Months  : [10]
+[2026-08-12 13:34:23] WARN month 10: corrupt file, deleting
+[2026-08-12 13:34:23] Downloading month 10 ...

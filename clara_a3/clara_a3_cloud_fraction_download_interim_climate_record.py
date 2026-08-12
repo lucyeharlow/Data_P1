@@ -2,10 +2,12 @@
 Download CLARA-A3 cloud fraction from Copernicus CDS.
 
 Download October monthly mean cloud fraction for the years 2021-2025. Each month saved as a separate file.
+Downloads as a zipped file of netcdfs
 """
 
 # Packages
 import os
+import json
 from datetime import datetime
 import cdsapi
 
@@ -26,14 +28,35 @@ def is_valid_netcdf(fpath):
         return False
 
 
+def load_checkpoint(cp_path):
+    if not os.path.exists(cp_path):
+        return {"completed": [], "failed": [], "in_progress": None}
+    try:
+        with open(cp_path, "r") as fh:
+            return json.load(fh)
+    except Exception:
+        return {"completed": [], "failed": [], "in_progress": None}
+
+
+def save_checkpoint(cp_path, state):
+    tmp = cp_path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(state, fh)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, cp_path)
+
+
 def main():
     dataset = "satellite-cloud-properties"
 
-    out_dir = os.environ.get(
-        "OUT_DIR",
-        "/ec/res4/scratch/gbr3310/fixed_era5_flux_analysis/copernicus_eumetsat/clara_cf",
-    )
+    out_dir = "/soge-home/users/jesu4127/Data_P1/clara_a3/data/"
     os.makedirs(out_dir, exist_ok=True)
+
+    # Checkpoint file to record progress so we can resume after interruptions
+    cp_path = os.path.join(out_dir, "clara_a3_checkpoint.json")
+    cp_state = load_checkpoint(cp_path)
+    completed = set(cp_state.get("completed", []))
 
     years  = [str(y) for y in range(1979, 2021)]
 
@@ -57,6 +80,11 @@ def main():
         if is_valid_netcdf(out_file):
             size_mb = os.path.getsize(out_file) / 1e6
             log("SKIP month %s: valid file exists (%.1f MB)" % (month_str, size_mb))
+            if month_str not in completed:
+                completed.add(month_str)
+                cp_state["completed"] = sorted(list(completed))
+                cp_state["in_progress"] = None
+                save_checkpoint(cp_path, cp_state)
             continue
         elif os.path.exists(out_file):
             log("WARN month %s: corrupt file, deleting" % month_str)
@@ -77,27 +105,46 @@ def main():
         }
 
         log("Downloading month %s ..." % month_str)
+        # mark in-progress and persist checkpoint
+        cp_state["in_progress"] = month_str
+        save_checkpoint(cp_path, cp_state)
         t0 = datetime.now()
+        tmp_file = out_file + ".part"
         try:
-            client.retrieve(dataset, request).download(out_file)
+            client.retrieve(dataset, request).download(tmp_file)
         except Exception as exc:
             log("FAILED month %s: %s" % (month_str, exc))
-            if os.path.exists(out_file):
-                os.remove(out_file)
+            if os.path.exists(tmp_file):
+                os.remove(tmp_file)
             failed.append(month_str)
+            cp_state["failed"] = sorted(list(set(cp_state.get("failed", []) + [month_str])))
+            cp_state["in_progress"] = None
+            save_checkpoint(cp_path, cp_state)
             continue
 
         elapsed = (datetime.now() - t0).total_seconds() / 60.0
-
-        if not is_valid_netcdf(out_file):
+  # validate the temporary file then atomically move into place
+        if not is_valid_netcdf(tmp_file):
             log("ERROR month %s: not a valid NetCDF after download" % month_str)
-            if os.path.exists(out_file):
-                os.remove(out_file)
+            log("Temporary file: %s" % tmp_file)
+            log("File size: %.1f MB" % (os.path.getsize(tmp_file) / 1e6))
+            continue
             failed.append(month_str)
+            cp_state["failed"] = sorted(list(set(cp_state.get("failed", []) + [month_str])))
+            cp_state["in_progress"] = None
+            save_checkpoint(cp_path, cp_state)
             continue
 
+        os.replace(tmp_file, out_file)
         size_mb = os.path.getsize(out_file) / 1e6
         log("√ Done month %s: %.1f MB in %.1f min" % (month_str, size_mb, elapsed))
+
+        # mark completed and persist
+        completed.add(month_str)
+        cp_state["completed"] = sorted(list(completed))
+        cp_state["in_progress"] = None
+        save_checkpoint(cp_path, cp_state)
+
 
     log("Summary")
     if failed:

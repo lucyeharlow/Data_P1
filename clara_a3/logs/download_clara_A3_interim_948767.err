@@ -1,0 +1,12 @@
+ln: failed to create symbolic link '/soge-home/users/jesu4127/RFS': File exists
+2026-08-12 13:34:24,172 INFO Request ID is bc4ae2d4-cc19-471a-93f2-f56787ef3c7a
+2026-08-12 13:34:24,240 INFO status has been updated to accepted
+2026-08-12 13:34:58,721 INFO status has been updated to successful
+a07bf91dd546777c1a8d340313459393.zip:   0%|          | 0.00/20.1M [00:00<?, ?B/s]a07bf91dd546777c1a8d340313459393.zip:   5%|▍         | 1.00M/20.1M [00:00<00:07, 2.61MB/s]a07bf91dd546777c1a8d340313459393.zip:  30%|██▉       | 6.00M/20.1M [00:00<00:00, 15.3MB/s]a07bf91dd546777c1a8d340313459393.zip:  60%|█████▉    | 12.0M/20.1M [00:00<00:00, 25.4MB/s]a07bf91dd546777c1a8d340313459393.zip:  85%|████████▍ | 17.0M/20.1M [00:00<00:00, 31.7MB/s]                                                                                          Traceback (most recent call last):
+  File "/soge-home/users/jesu4127/Data_P1/clara_a3/clara_a3_cloud_fraction_download_interim_climate_record.py", line 156, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/soge-home/users/jesu4127/Data_P1/clara_a3/clara_a3_cloud_fraction_download_interim_climate_record.py", line 123, in main
+    if not is_valid_netcdf(tmp_file):
+                           ^^^^^^^^
+NameError: name 'tmp_file' is not defined. Did you mean: 'out_file'?

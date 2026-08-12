@@ -1,0 +1,6 @@
+ln: failed to create symbolic link '/soge-home/users/jesu4127/RFS': File exists
+2026-08-12 13:36:55,367 INFO Request ID is 09e0ae1b-7c89-4da2-9f9e-3940e11f0f00
+2026-08-12 13:36:56,530 INFO status has been updated to accepted
+2026-08-12 13:37:17,776 INFO status has been updated to running
+2026-08-12 13:37:29,279 INFO status has been updated to successful
+a07bf91dd546777c1a8d340313459393.zip:   0%|          | 0.00/20.1M [00:00<?, ?B/s]a07bf91dd546777c1a8d340313459393.zip:   5%|▍         | 1.00M/20.1M [00:00<00:06, 2.87MB/s]a07bf91dd546777c1a8d340313459393.zip:  30%|██▉       | 6.00M/20.1M [00:00<00:00, 16.3MB/s]a07bf91dd546777c1a8d340313459393.zip:  45%|████▍     | 9.00M/20.1M [00:00<00:00, 18.9MB/s]a07bf91dd546777c1a8d340313459393.zip:  75%|███████▍  | 15.0M/20.1M [00:00<00:00, 30.2MB/s]a07bf91dd546777c1a8d340313459393.zip: 100%|█████████▉| 20.0M/20.1M [00:00<00:00, 35.4MB/s]                                                                                          
